@@ -1,0 +1,19 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.LanternaMagica" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/amarelo</item>
+        <item name="colorOnPrimary">@color/preto</item>
+        <item name="colorPrimaryContainer">@color/amarelo</item>
+        <item name="colorOnPrimaryContainer">@color/preto</item>
+        <item name="colorSecondaryContainer">@color/amarelo_fundo</item>
+        <item name="colorOnSecondaryContainer">@color/amarelo_claro</item>
+        <item name="android:colorBackground">@color/preto</item>
+        <item name="colorSurface">@color/preto</item>
+        <item name="colorOnSurface">@color/branco</item>
+        <item name="colorOnSurfaceVariant">@color/cinza_texto</item>
+        <item name="colorSurfaceContainerLow">@color/cinza_cartao</item>
+        <item name="colorSurfaceContainerHigh">@color/cinza_dialogo</item>
+        <item name="colorOutline">@color/cinza_borda</item>
+    </style>
+
+    <style name="Theme.LanternaMagica" parent="Base.Theme.LanternaMagica" />
+</resources>

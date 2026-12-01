@@ -1,0 +1,41 @@
+<resources>
+    <string name="app_name">Lanterna Mágica</string>
+
+    <!-- Tela da lista -->
+    <string name="titulo_lista">Lanterna Mágica</string>
+    <string name="resumo_lista">Na lista: %1$d · Assistidos: %2$d</string>
+    <string name="filtro_todos">Todos</string>
+    <string name="filtro_para_assistir">Para assistir</string>
+    <string name="filtro_assistidos">Assistidos</string>
+    <string name="lista_vazia">Nada por aqui ainda.\nToque em + para adicionar um filme ou série.</string>
+    <string name="descricao_adicionar">Adicionar filme ou série</string>
+
+    <!-- Item da lista -->
+    <string name="tipo_ano">%1$s · %2$d</string>
+    <string name="rotulo_assistido">Assistido</string>
+    <string name="descricao_excluir">Excluir</string>
+
+    <!-- Excluir -->
+    <string name="titulo_excluir">Remover da lista?</string>
+    <string name="mensagem_excluir">\"%1$s\" será removido da Lanterna Mágica.</string>
+    <string name="botao_excluir">Remover</string>
+    <string name="filme_excluido">Removido da lista</string>
+
+    <!-- Formulário -->
+    <string name="titulo_novo">Novo título</string>
+    <string name="titulo_editar">Editar título</string>
+    <string name="dica_titulo">Nome do filme ou série</string>
+    <string name="rotulo_tipo">Tipo</string>
+    <string name="tipo_filme">Filme</string>
+    <string name="tipo_serie">Série</string>
+    <string name="dica_ano">Ano de lançamento</string>
+    <string name="dica_plataforma">Plataforma (opcional)</string>
+    <string name="rotulo_nota">Sua nota</string>
+    <string name="rotulo_ja_assisti">Já assisti</string>
+    <string name="botao_salvar">Salvar</string>
+    <string name="botao_cancelar">Cancelar</string>
+    <string name="erro_obrigatorio">Campo obrigatório</string>
+    <string name="erro_ano">Informe um ano entre 1888 e 2100</string>
+    <string name="sem_plataforma">Não informada</string>
+    <string name="filme_salvo">Salvo na lista</string>
+</resources>
