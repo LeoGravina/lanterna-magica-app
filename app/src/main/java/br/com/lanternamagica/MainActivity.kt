@@ -16,6 +16,7 @@ import br.com.lanternamagica.data.FilmeDaoSQLite
 import br.com.lanternamagica.model.Filme
 import br.com.lanternamagica.ui.FilmeAdapter
 import br.com.lanternamagica.ui.FilmeListener
+import com.google.android.material.chip.ChipGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 
@@ -26,6 +27,9 @@ class MainActivity : AppCompatActivity(), FilmeListener {
     private lateinit var adapter: FilmeAdapter
     private lateinit var txtResumo: TextView
     private lateinit var txtVazio: TextView
+
+    // null = todos, false = para assistir, true = assistidos
+    private var filtroAssistido: Boolean? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,6 +50,15 @@ class MainActivity : AppCompatActivity(), FilmeListener {
         rvFilmes.layoutManager = LinearLayoutManager(this)
         rvFilmes.adapter = adapter
 
+        findViewById<ChipGroup>(R.id.chipGroupFiltro).setOnCheckedStateChangeListener { _, ids ->
+            filtroAssistido = when (ids.firstOrNull()) {
+                R.id.chipParaAssistir -> false
+                R.id.chipAssistidos -> true
+                else -> null
+            }
+            carregarFilmes()
+        }
+
         // Sem extra: o formulário abre para cadastrar
         findViewById<FloatingActionButton>(R.id.fabAdicionar).setOnClickListener {
             startActivity(Intent(this, FormFilmeActivity::class.java))
@@ -59,12 +72,15 @@ class MainActivity : AppCompatActivity(), FilmeListener {
     }
 
     private fun carregarFilmes() {
-        val filmes = dao.listarTodos()
-        adapter.atualizar(filmes)
+        val todos = dao.listarTodos()
+        val filtro = filtroAssistido
+        val exibidos = if (filtro == null) todos else dao.listarPorAssistido(filtro)
+        adapter.atualizar(exibidos)
 
-        val assistidos = filmes.count { it.assistido }
-        txtResumo.text = getString(R.string.resumo_lista, filmes.size, assistidos)
-        txtVazio.visibility = if (filmes.isEmpty()) View.VISIBLE else View.GONE
+        // O resumo conta sempre a lista inteira, independente do filtro
+        val assistidos = todos.count { it.assistido }
+        txtResumo.text = getString(R.string.resumo_lista, todos.size, assistidos)
+        txtVazio.visibility = if (exibidos.isEmpty()) View.VISIBLE else View.GONE
     }
 
     override fun aoClicar(filme: Filme) {

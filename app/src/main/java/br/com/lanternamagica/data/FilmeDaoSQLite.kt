@@ -10,12 +10,25 @@ class FilmeDaoSQLite(context: Context) : FilmeDao {
     private val banco = BancoHelper(context)
 
     override fun listarTodos(): List<Filme> {
+        return consultar(null, null)
+    }
+
+    override fun listarPorAssistido(assistido: Boolean): List<Filme> {
+        // O SQLite guarda booleano como 0 ou 1
+        return consultar(
+            "${BancoHelper.COL_ASSISTIDO} = ?",
+            arrayOf(if (assistido) "1" else "0")
+        )
+    }
+
+    // As duas listagens usam esta função: o que muda entre elas é só o WHERE
+    private fun consultar(where: String?, argumentos: Array<String>?): List<Filme> {
         val filmes = mutableListOf<Filme>()
         val db = banco.readableDatabase
         val cursor = db.query(
             BancoHelper.TABELA_FILMES,          // tabela
             null,                               // colunas (null = todas)
-            null, null,                         // WHERE e seus argumentos
+            where, argumentos,                  // WHERE e seus argumentos
             null, null,                         // GROUP BY e HAVING
             "${BancoHelper.COL_TITULO} COLLATE NOCASE ASC"   // ORDER BY
         )
