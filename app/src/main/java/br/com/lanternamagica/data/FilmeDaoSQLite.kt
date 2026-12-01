@@ -86,6 +86,7 @@ class FilmeDaoSQLite(context: Context) : FilmeDao {
         put(BancoHelper.COL_PLATAFORMA, filme.plataforma)
         put(BancoHelper.COL_NOTA, filme.nota)
         put(BancoHelper.COL_ASSISTIDO, if (filme.assistido) 1 else 0)
+        put(BancoHelper.COL_POSTER, filme.posterUrl)
     }
 
     private fun cursorParaFilme(cursor: Cursor) = Filme(
@@ -95,6 +96,7 @@ class FilmeDaoSQLite(context: Context) : FilmeDao {
         ano = cursor.getInt(cursor.getColumnIndexOrThrow(BancoHelper.COL_ANO)),
         plataforma = cursor.getString(cursor.getColumnIndexOrThrow(BancoHelper.COL_PLATAFORMA)),
         nota = cursor.getInt(cursor.getColumnIndexOrThrow(BancoHelper.COL_NOTA)),
-        assistido = cursor.getInt(cursor.getColumnIndexOrThrow(BancoHelper.COL_ASSISTIDO)) == 1
+        assistido = cursor.getInt(cursor.getColumnIndexOrThrow(BancoHelper.COL_ASSISTIDO)) == 1,
+        posterUrl = cursor.getString(cursor.getColumnIndexOrThrow(BancoHelper.COL_POSTER))
     )
 }

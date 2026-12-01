@@ -5,10 +5,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.CheckBox
+import android.widget.ImageView
 import android.widget.ImageButton
 import android.widget.RatingBar
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import coil.dispose
+import coil.load
 import br.com.lanternamagica.R
 import br.com.lanternamagica.model.Filme
 
@@ -26,6 +29,7 @@ class FilmeAdapter(
 
     class FilmeViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val txtPoster: TextView = itemView.findViewById(R.id.txtPoster)
+        val imgPoster: ImageView = itemView.findViewById(R.id.imgPoster)
         val txtTitulo: TextView = itemView.findViewById(R.id.txtTitulo)
         val txtTipoAno: TextView = itemView.findViewById(R.id.txtTipoAno)
         val rbNota: RatingBar = itemView.findViewById(R.id.rbNota)
@@ -45,6 +49,14 @@ class FilmeAdapter(
         val contexto = holder.itemView.context
 
         holder.txtPoster.text = filme.titulo.take(1).uppercase()
+        if (filme.posterUrl.isBlank()) {
+            // Cancela uma imagem que a casca reciclada ainda estava carregando
+            holder.imgPoster.dispose()
+            holder.imgPoster.visibility = View.GONE
+        } else {
+            holder.imgPoster.visibility = View.VISIBLE
+            holder.imgPoster.load(filme.posterUrl) { crossfade(true) }
+        }
         holder.txtTitulo.text = filme.titulo
         holder.txtTipoAno.text = contexto.getString(R.string.tipo_ano, filme.tipo, filme.ano)
         holder.rbNota.rating = filme.nota.toFloat()

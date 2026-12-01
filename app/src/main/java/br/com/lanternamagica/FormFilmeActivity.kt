@@ -28,6 +28,8 @@ class FormFilmeActivity : AppCompatActivity() {
     private lateinit var tilAno: TextInputLayout
     private lateinit var edtAno: TextInputEditText
     private lateinit var edtPlataforma: TextInputEditText
+    private lateinit var tilPoster: TextInputLayout
+    private lateinit var edtPoster: TextInputEditText
     private lateinit var rbNota: RatingBar
     private lateinit var swtAssistido: MaterialSwitch
 
@@ -53,6 +55,8 @@ class FormFilmeActivity : AppCompatActivity() {
         tilAno = findViewById(R.id.tilAno)
         edtAno = findViewById(R.id.edtAno)
         edtPlataforma = findViewById(R.id.edtPlataforma)
+        tilPoster = findViewById(R.id.tilPoster)
+        edtPoster = findViewById(R.id.edtPoster)
         rbNota = findViewById(R.id.rbNota)
         swtAssistido = findViewById(R.id.swtAssistido)
 
@@ -76,6 +80,7 @@ class FormFilmeActivity : AppCompatActivity() {
         }
         edtAno.setText(filme.ano.toString())
         edtPlataforma.setText(filme.plataforma)
+        edtPoster.setText(filme.posterUrl)
         rbNota.rating = filme.nota.toFloat()
         swtAssistido.isChecked = filme.assistido
     }
@@ -84,14 +89,18 @@ class FormFilmeActivity : AppCompatActivity() {
         val titulo = edtTitulo.text.toString().trim()
         val ano = edtAno.text.toString().toIntOrNull()
         val plataforma = edtPlataforma.text.toString().trim()
+        val posterUrl = edtPoster.text.toString().trim()
 
         // 1888 é o ano do filme mais antigo que se conhece
         val anoValido = ano != null && ano in 1888..2100
+        // Pôster é opcional; se vier, precisa ser https:// porque o Android bloqueia http:// por padrão
+        val posterValido = posterUrl.isEmpty() || posterUrl.startsWith("https://")
 
         tilTitulo.error = if (titulo.isEmpty()) getString(R.string.erro_obrigatorio) else null
         tilAno.error = if (!anoValido) getString(R.string.erro_ano) else null
+        tilPoster.error = if (!posterValido) getString(R.string.erro_link) else null
 
-        if (titulo.isEmpty() || ano == null || !anoValido) return
+        if (titulo.isEmpty() || ano == null || !anoValido || !posterValido) return
 
         val tipo = if (rbSerie.isChecked) R.string.tipo_serie else R.string.tipo_filme
 
@@ -102,7 +111,8 @@ class FormFilmeActivity : AppCompatActivity() {
             ano = ano,
             plataforma = plataforma.ifEmpty { getString(R.string.sem_plataforma) },
             nota = rbNota.rating.toInt(),
-            assistido = swtAssistido.isChecked
+            assistido = swtAssistido.isChecked,
+            posterUrl = posterUrl
         )
 
         if (idFilme == 0L) {

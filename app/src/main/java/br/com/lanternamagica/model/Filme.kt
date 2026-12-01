@@ -7,5 +7,6 @@ data class Filme(
     val ano: Int,
     val plataforma: String,
     val nota: Int = 0,
-    val assistido: Boolean = false
+    val assistido: Boolean = false,
+    val posterUrl: String = ""
 )
