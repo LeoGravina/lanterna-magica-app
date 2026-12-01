@@ -1,5 +1,6 @@
 package br.com.lanternamagica.ui
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,8 +13,16 @@ import br.com.lanternamagica.R
 import br.com.lanternamagica.model.Filme
 
 class FilmeAdapter(
-    private val filmes: List<Filme>
+    private val listener: FilmeListener
 ) : RecyclerView.Adapter<FilmeAdapter.FilmeViewHolder>() {
+
+    private var filmes: List<Filme> = emptyList()
+
+    @SuppressLint("NotifyDataSetChanged")
+    fun atualizar(novaLista: List<Filme>) {
+        filmes = novaLista
+        notifyDataSetChanged()
+    }
 
     class FilmeViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val txtPoster: TextView = itemView.findViewById(R.id.txtPoster)
@@ -40,7 +49,16 @@ class FilmeAdapter(
         holder.txtTipoAno.text = contexto.getString(R.string.tipo_ano, filme.tipo, filme.ano)
         holder.rbNota.rating = filme.nota.toFloat()
         holder.txtPlataforma.text = filme.plataforma
+
+        // Tira o listener antigo antes de mudar o isChecked (a casca é reciclada)
+        holder.chkAssistido.setOnCheckedChangeListener(null)
         holder.chkAssistido.isChecked = filme.assistido
+        holder.chkAssistido.setOnCheckedChangeListener { _, marcado ->
+            listener.aoMarcarAssistido(filme, marcado)
+        }
+
+        holder.itemView.setOnClickListener { listener.aoClicar(filme) }
+        holder.btnExcluir.setOnClickListener { listener.aoExcluir(filme) }
     }
 
     override fun getItemCount(): Int = filmes.size
