@@ -1,5 +1,6 @@
 package br.com.lanternamagica
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
@@ -16,6 +17,7 @@ import br.com.lanternamagica.model.Filme
 import br.com.lanternamagica.ui.FilmeAdapter
 import br.com.lanternamagica.ui.FilmeListener
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 
 class MainActivity : AppCompatActivity(), FilmeListener {
 
@@ -43,8 +45,14 @@ class MainActivity : AppCompatActivity(), FilmeListener {
         val rvFilmes = findViewById<RecyclerView>(R.id.rvFilmes)
         rvFilmes.layoutManager = LinearLayoutManager(this)
         rvFilmes.adapter = adapter
+
+        // Sem extra: o formulário abre para cadastrar
+        findViewById<FloatingActionButton>(R.id.fabAdicionar).setOnClickListener {
+            startActivity(Intent(this, FormFilmeActivity::class.java))
+        }
     }
 
+    // Recarrega sempre que a tela volta a aparecer (ex.: ao voltar do formulário)
     override fun onResume() {
         super.onResume()
         carregarFilmes()
@@ -60,7 +68,10 @@ class MainActivity : AppCompatActivity(), FilmeListener {
     }
 
     override fun aoClicar(filme: Filme) {
-        Toast.makeText(this, "A edição vem na próxima etapa", Toast.LENGTH_SHORT).show()
+        // Com o id no extra: o formulário abre para editar
+        val intent = Intent(this, FormFilmeActivity::class.java)
+        intent.putExtra(FormFilmeActivity.EXTRA_ID, filme.id)
+        startActivity(intent)
     }
 
     override fun aoMarcarAssistido(filme: Filme, assistido: Boolean) {
