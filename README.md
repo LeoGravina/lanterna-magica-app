@@ -1,8 +1,10 @@
-# Lanterna Mágica 🎬
+# Lanterna Mágica
 
 App Android para montar sua lista de filmes e séries: o que você quer assistir, o que já assistiu e a nota que deu para cada um.
 
 Projeto da disciplina **Desenvolvimento Web e Mobile**, do professor Wesley Massardi. É baseado no projeto **Acervo** (catálogo de livros) e aplica os mesmos conceitos (RecyclerView, adapter personalizado, interface, SQLite e padrão DAO) em um app com tema próprio e funcionalidades novas.
+
+A especificação completa, com os requisitos e as telas, está em [docs/ESPECIFICACAO.md](docs/ESPECIFICACAO.md).
 
 ## Funcionalidades
 
