@@ -8,7 +8,7 @@ Aluno: Leonardo
 
 O Lanterna Mágica é um app Android para guardar uma lista de filmes e séries. Nele dá para anotar o que eu quero assistir, marcar o que já assisti e dar uma nota para cada título.
 
-O projeto foi feito a partir do Acervo (o catálogo de livros da apostila). A estrutura é a mesma: lista com RecyclerView, adapter personalizado, interface para os cliques, banco SQLite e padrão DAO. Mudei o tema para filmes e séries e acrescentei filtro, nota em estrelas, tipo (filme ou série) e pôster.
+O projeto foi feito a partir do Acervo (o catálogo de livros da apostila). A estrutura é a mesma: lista com RecyclerView, adapter personalizado, interface para os cliques, banco SQLite e padrão DAO. Mudei o tema para filmes e séries e acrescentei filtro, nota em estrelas, tipo (filme ou série), pôster e um banner com o pôster no formulário.
 
 - Plataforma: Android 8.0 (API 26) ou superior
 - Linguagem: Kotlin, com as telas em XML
@@ -28,8 +28,9 @@ O projeto foi feito a partir do Acervo (o catálogo de livros da apostila). A es
 | RF08 | Pedir confirmação antes de remover um título |
 | RF09 | Dar nota de 0 a 5 estrelas e escolher entre Filme e Série |
 | RF10 | Mostrar o pôster do título; se não tiver pôster ou internet, mostra a inicial do nome |
+| RF11 | Mostrar no topo do formulário um banner com o pôster, que atualiza enquanto o nome e o link são digitados |
 
-Os requisitos RF04, RF09 e RF10 não existem no Acervo, são as funcionalidades que eu acrescentei.
+Os requisitos RF04, RF09, RF10 e RF11 não existem no Acervo, são as funcionalidades que eu acrescentei.
 
 ## 3. Requisitos não funcionais
 
@@ -62,11 +63,15 @@ São três opções em cima da lista: Todos, Para assistir e Assistidos. O filtr
 
 ### 4.3 Cadastro (FormFilmeActivity)
 
-Abre pelo botão + com o título "Novo título". Os campos são: nome, tipo (Filme ou Série), ano, plataforma, link do pôster, nota e "Já assisti". Plataforma e pôster são opcionais. Se a plataforma ficar em branco, o app salva "Não informada".
+Abre pelo botão + com o título "Novo título".
+
+No topo da tela fica um banner. Enquanto não tem pôster, ele mostra um quadrado amarelo com a inicial do nome que está sendo digitado. Quando um link de pôster é colado, a capa aparece na frente e a mesma imagem aparece ampliada e escurecida no fundo do banner.
+
+Os campos são: nome, tipo (Filme ou Série), ano, plataforma, link do pôster, nota e "Já assisti". Plataforma e pôster são opcionais. Se a plataforma ficar em branco, o app salva "Não informada".
 
 ### 4.4 Edição
 
-É a mesma tela do cadastro, mas aberta tocando em um cartão. O título muda para "Editar título" e os campos já vêm preenchidos com o que está no banco. Ao salvar, o registro é atualizado em vez de criar outro.
+É a mesma tela do cadastro, mas aberta tocando em um cartão. O título muda para "Editar título", o banner já abre com o pôster e o nome do filme, e os campos já vêm preenchidos com o que está no banco. Ao salvar, o registro é atualizado em vez de criar outro.
 
 ### 4.5 Validação
 

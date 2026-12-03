@@ -12,6 +12,7 @@ A especificação completa, com os requisitos e as telas, está em [docs/ESPECIF
 - Resumo no topo: total na lista e quantos já foram assistidos
 - Marcar como assistido direto no cartão
 - **Filtro**: Todos, Para assistir e Assistidos
+- Banner com o pôster no topo do formulário, que atualiza enquanto você digita
 - Cadastro e edição no mesmo formulário, com validação (título obrigatório, ano entre 1888 e 2100, link do pôster com `https://`)
 - Confirmação antes de remover
 - Tudo salvo no próprio celular com SQLite: fechar o app não apaga nada
