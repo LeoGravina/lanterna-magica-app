@@ -24,6 +24,7 @@
     <!-- Formulário -->
     <string name="titulo_novo">Novo título</string>
     <string name="titulo_editar">Editar título</string>
+    <string name="subtitulo_novo">Preencha os dados abaixo</string>
     <string name="dica_titulo">Nome do filme ou série</string>
     <string name="rotulo_tipo">Tipo</string>
     <string name="tipo_filme">Filme</string>

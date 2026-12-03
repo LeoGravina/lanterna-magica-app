@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Escurece o pôster de cima para baixo até virar o preto da tela -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:centerColor="#B30B0B0B"
+        android:endColor="@color/preto"
+        android:startColor="#590B0B0B" />
+</shape>

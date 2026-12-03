@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -15,130 +16,209 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="@dimen/margem_padrao">
+            android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/txtTituloTela"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/margem_padrao"
-                android:text="@string/titulo_novo"
-                android:textColor="?attr/colorPrimary"
-                android:textSize="@dimen/texto_titulo"
-                android:textStyle="bold" />
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilTitulo"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            <!-- Banner: o pôster ampliado e escurecido no fundo, com a capa na frente -->
+            <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/dica_titulo">
+                android:layout_height="240dp"
+                android:background="@color/amarelo_fundo">
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edtTitulo"
-                    android:layout_width="match_parent"
+                <ImageView
+                    android:id="@+id/imgFundo"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@drawable/fundo_banner"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/txtInicialCapa"
+                    android:layout_width="96dp"
+                    android:layout_height="144dp"
+                    android:layout_marginStart="@dimen/margem_padrao"
+                    android:background="@drawable/fundo_poster"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:text="?"
+                    android:textColor="?attr/colorOnPrimary"
+                    android:textSize="40sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    tools:ignore="HardcodedText" />
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/imgCapa"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop"
+                    app:layout_constraintBottom_toBottomOf="@id/txtInicialCapa"
+                    app:layout_constraintEnd_toEndOf="@id/txtInicialCapa"
+                    app:layout_constraintStart_toStartOf="@id/txtInicialCapa"
+                    app:layout_constraintTop_toTopOf="@id/txtInicialCapa"
+                    app:shapeAppearanceOverlay="@style/FormaPoster" />
+
+                <TextView
+                    android:id="@+id/txtTituloTela"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:inputType="textCapSentences" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="@string/rotulo_tipo"
-                android:textColor="?attr/colorOnSurfaceVariant" />
-
-            <RadioGroup
-                android:id="@+id/rgTipo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:checkedButton="@id/rbFilme"
-                android:orientation="horizontal">
-
-                <RadioButton
-                    android:id="@+id/rbFilme"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margem_padrao"
                     android:layout_marginEnd="@dimen/margem_padrao"
-                    android:text="@string/tipo_filme" />
+                    android:text="@string/titulo_novo"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="@dimen/texto_titulo"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toTopOf="@id/txtSubtitulo"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/txtInicialCapa" />
 
-                <RadioButton
-                    android:id="@+id/rbSerie"
+                <TextView
+                    android:id="@+id/txtSubtitulo"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:text="@string/subtitulo_novo"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="16sp"
+                    app:layout_constraintBottom_toBottomOf="@id/txtInicialCapa"
+                    app:layout_constraintEnd_toEndOf="@id/txtTituloTela"
+                    app:layout_constraintStart_toStartOf="@id/txtTituloTela" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/margem_padrao">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilTitulo"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/dica_titulo">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtTitulo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textCapSentences" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/tipo_serie" />
-            </RadioGroup>
+                    android:layout_marginTop="12dp"
+                    android:text="@string/rotulo_tipo"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilAno"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:hint="@string/dica_ano">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edtAno"
+                <RadioGroup
+                    android:id="@+id/rgTipo"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="number"
-                    android:maxLength="4" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:checkedButton="@id/rbFilme"
+                    android:orientation="horizontal">
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilPlataforma"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:hint="@string/dica_plataforma">
+                    <RadioButton
+                        android:id="@+id/rbFilme"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/margem_padrao"
+                        android:text="@string/tipo_filme" />
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edtPlataforma"
+                    <RadioButton
+                        android:id="@+id/rbSerie"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tipo_serie" />
+                </RadioGroup>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilAno"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textCapWords" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:layout_marginTop="12dp"
+                    android:hint="@string/dica_ano">
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilPoster"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:hint="@string/dica_poster">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtAno"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:maxLength="4" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edtPoster"
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilPlataforma"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textUri" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:layout_marginTop="12dp"
+                    android:hint="@string/dica_plataforma">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="@string/rotulo_nota"
-                android:textColor="?attr/colorOnSurfaceVariant" />
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtPlataforma"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textCapWords" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-            <RatingBar
-                android:id="@+id/rbNota"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:numStars="5"
-                android:progressBackgroundTint="?attr/colorOutline"
-                android:progressTint="?attr/colorPrimary"
-                android:secondaryProgressTint="?attr/colorOutline"
-                android:stepSize="1" />
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilPoster"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:hint="@string/dica_poster">
 
-            <com.google.android.material.materialswitch.MaterialSwitch
-                android:id="@+id/swtAssistido"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="@string/rotulo_ja_assisti" />
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtPoster"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textUri" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/rotulo_nota"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+
+                <RatingBar
+                    android:id="@+id/rbNota"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:numStars="5"
+                    android:progressBackgroundTint="?attr/colorOutline"
+                    android:progressTint="?attr/colorPrimary"
+                    android:secondaryProgressTint="?attr/colorOutline"
+                    android:stepSize="1" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/swtAssistido"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/rotulo_ja_assisti" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 

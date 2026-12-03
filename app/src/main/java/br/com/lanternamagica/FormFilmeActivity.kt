@@ -2,6 +2,7 @@ package br.com.lanternamagica
 
 import android.os.Bundle
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.RadioButton
 import android.widget.RatingBar
 import android.widget.TextView
@@ -10,9 +11,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.widget.doAfterTextChanged
 import br.com.lanternamagica.data.FilmeDao
 import br.com.lanternamagica.data.FilmeDaoSQLite
 import br.com.lanternamagica.model.Filme
+import coil.dispose
+import coil.load
 import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
@@ -32,6 +36,11 @@ class FormFilmeActivity : AppCompatActivity() {
     private lateinit var edtPoster: TextInputEditText
     private lateinit var rbNota: RatingBar
     private lateinit var swtAssistido: MaterialSwitch
+
+    private lateinit var imgFundo: ImageView
+    private lateinit var imgCapa: ImageView
+    private lateinit var txtInicialCapa: TextView
+    private lateinit var txtSubtitulo: TextView
 
     // 0L = cadastro novo; qualquer outro valor = edição
     private var idFilme = 0L
@@ -59,6 +68,14 @@ class FormFilmeActivity : AppCompatActivity() {
         edtPoster = findViewById(R.id.edtPoster)
         rbNota = findViewById(R.id.rbNota)
         swtAssistido = findViewById(R.id.swtAssistido)
+        imgFundo = findViewById(R.id.imgFundo)
+        imgCapa = findViewById(R.id.imgCapa)
+        txtInicialCapa = findViewById(R.id.txtInicialCapa)
+        txtSubtitulo = findViewById(R.id.txtSubtitulo)
+
+        // O banner acompanha o que é digitado no nome e no link do pôster
+        edtTitulo.doAfterTextChanged { atualizarNomeBanner() }
+        edtPoster.doAfterTextChanged { atualizarPosterBanner() }
 
         idFilme = intent.getLongExtra(EXTRA_ID, 0L)
         if (idFilme != 0L) {
@@ -68,6 +85,26 @@ class FormFilmeActivity : AppCompatActivity() {
 
         findViewById<Button>(R.id.btnSalvar).setOnClickListener { salvar() }
         findViewById<Button>(R.id.btnCancelar).setOnClickListener { finish() }
+    }
+
+    private fun atualizarNomeBanner() {
+        val titulo = edtTitulo.text.toString().trim()
+        txtInicialCapa.text = titulo.take(1).uppercase().ifEmpty { "?" }
+        txtSubtitulo.text = titulo.ifEmpty { getString(R.string.subtitulo_novo) }
+    }
+
+    private fun atualizarPosterBanner() {
+        val link = edtPoster.text.toString().trim()
+        if (link.startsWith("https://")) {
+            imgCapa.load(link) { crossfade(true) }
+            imgFundo.load(link) { crossfade(true) }
+        } else {
+            // Sem link válido: cancela o carregamento e volta para a inicial
+            imgCapa.dispose()
+            imgCapa.setImageDrawable(null)
+            imgFundo.dispose()
+            imgFundo.setImageDrawable(null)
+        }
     }
 
     private fun preencherCampos() {
